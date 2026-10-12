@@ -151,7 +151,7 @@ apart, so there's no lost-line recovery behavior; if the robot overshoots
 a curve badly enough to miss the line on both sensors, it just keeps
 driving straight. Keep `BASE_SPEED` conservative and turns gentle on the
 physical track to avoid this, or consider adding a 3rd (center) FC-51
-later for a lost-line signal if this proves unreliable in testing.
+later for a lost line signal if this proves unreliable in testing.
 
 ![FC-51 sensor mounting close-up](images/fc51-mounting.jpg)
 <!--
