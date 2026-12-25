@@ -1,0 +1,6 @@
+pyserial
+SpeechRecognition
+PyAudio
+requests
+edge-tts
+python-dotenv

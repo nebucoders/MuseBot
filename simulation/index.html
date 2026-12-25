@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MuseBot tour: Daruma, Matryoshka, Nakshi Kantha</title>
+<meta name="description" content="An interactive 3D museum room where MuseBot guides a university student and a toddler past a Japanese Daruma doll, Russian Matryoshka dolls and a Bangladeshi Nakshi Kantha. Orbit, follow the robot or fly around freely.">
+<style>
+  :root {
+    --paper: #15130f; --panel: rgba(24, 21, 17, 0.88); --ink: #f3ede3; --ink-2: #d8cfc1; --muted: #a39887;
+    --rule: rgba(243, 237, 227, 0.14); --accent: #f08a24; --accent-ink: #1a0e03; --focus: #ffb45e;
+    --font: "Segoe UI", system-ui, sans-serif; --font-native: "Segoe UI", "Yu Gothic", "Nirmala UI", sans-serif;
+    --dur: 180ms; --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html, body { margin: 0; height: 100%; overflow-x: clip; background: var(--paper); color: var(--ink); font-family: var(--font); }
+  body { overflow: hidden; }
+  #scene { position: fixed; inset: 0; }
+  #scene canvas { display: block; }
+  .labels { position: absolute; inset: 0; }
+
+  .title { position: fixed; top: 20px; left: 24px; max-width: 360px; pointer-events: none; }
+  .title h1 { margin: 0; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; }
+  .title p { margin: 4px 0 0; color: var(--ink-2); font-size: 0.95rem; }
+
+  .panel { position: fixed; top: 20px; right: 24px; width: min(380px, calc(100vw - 48px)); background: var(--panel); border: 1px solid var(--rule); padding: 20px 22px; backdrop-filter: blur(6px); }
+  .panel .where { margin: 0; color: var(--accent); font-size: 0.875rem; }
+  .panel h2 { margin: 6px 0 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
+  .panel .native { margin: 2px 0 0; font-family: var(--font-native); color: var(--muted); font-size: 1.05rem; }
+  .panel .text { margin: 12px 0 0; color: var(--ink-2); font-size: 0.95rem; line-height: 1.55; }
+  .panel :lang(bn) { font-family: var(--font-native); }
+
+  .dock { position: fixed; left: 0; right: 0; margin-inline: auto; width: fit-content; bottom: 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--panel); border: 1px solid var(--rule); padding: 10px; max-width: calc(100vw - 32px); }
+  .dock .sep { width: 1px; align-self: stretch; background: var(--rule); margin: 0 4px; }
+  button { font: inherit; font-size: 0.9rem; color: var(--ink); background: transparent; border: 1px solid var(--rule); padding: 8px 14px; cursor: pointer; border-radius: 4px; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+  button:hover { border-color: var(--muted); background: rgba(243, 237, 227, 0.06); }
+  button:active { background: rgba(243, 237, 227, 0.12); }
+  button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
+  button[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  button[aria-pressed="true"] { border-color: var(--accent); }
+  #play { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; min-width: 76px; }
+
+  .lbl { display: grid; text-align: left; gap: 1px; background: rgba(24, 21, 17, 0.82); border: 1px solid var(--rule); border-left: 3px solid var(--accent); padding: 6px 10px; border-radius: 0; pointer-events: auto; }
+  .lbl-country { font-size: 0.75rem; color: var(--muted); }
+  .lbl-name { font-size: 0.9rem; color: var(--ink); }
+  .stop-tag { display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; background: var(--accent); color: var(--accent-ink); font-size: 0.8rem; font-weight: 700; border-radius: 4px; }
+  .bot-tag { font-size: 0.75rem; color: var(--ink); background: rgba(14, 20, 24, 0.85); border: 1px solid rgba(63, 216, 255, 0.5); padding: 2px 8px; border-radius: 4px; }
+  .hint { position: fixed; left: 24px; top: 124px; max-width: 340px; color: var(--muted); font-size: 0.8rem; margin: 0; pointer-events: none; }
+  .motion { position: fixed; left: 24px; top: 180px; width: 340px; background: var(--panel); border: 1px solid var(--rule); padding: 12px 14px; font-size: 0.8rem; backdrop-filter: blur(6px); pointer-events: none; }
+  .motion[hidden] { display: none; }
+  .motion-head { margin: 0 0 8px; color: var(--accent); font-size: 0.8rem; }
+  .mrow { display: grid; grid-template-columns: 14px 1fr auto; column-gap: 8px; row-gap: 3px; align-items: center; padding: 8px 0; border-top: 1px solid var(--rule); }
+  .mdot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+  .mname { color: var(--ink); font-weight: 600; }
+  .mname small { color: var(--muted); font-weight: 400; }
+  .mstate { color: var(--ink-2); text-align: right; }
+  .mbar { grid-column: 2 / 4; height: 4px; background: rgba(243, 237, 227, 0.1); }
+  .mbar i { display: block; height: 100%; width: 0; background: var(--c); }
+  .mnums { grid-column: 2 / 4; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .motion-bot { margin: 4px 0 0; padding-top: 8px; border-top: 1px solid var(--rule); color: var(--ink-2); }
+  .crosshair { position: fixed; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5); pointer-events: none; }
+  .crosshair::after { content: ""; position: absolute; left: 50%; top: 50%; width: 2px; height: 2px; margin: -1px 0 0 -1px; background: #fff; border-radius: 50%; }
+  .crosshair[hidden] { display: none; }
+  .flypad { position: fixed; right: 24px; bottom: 96px; display: grid; grid-template-columns: repeat(3, 52px); gap: 6px; padding: 8px; background: var(--panel); border: 1px solid var(--rule); touch-action: none; user-select: none; }
+  .flypad[hidden] { display: none; }
+  .flypad button { padding: 10px 0; font-size: 0.85rem; touch-action: none; }
+  noscript p { position: fixed; inset: 40% 10% auto; text-align: center; font-size: 1.1rem; }
+
+  @media (max-width: 900px) {
+    .panel { top: auto; bottom: 96px; right: 16px; left: 16px; width: auto; max-height: 38vh; overflow-y: auto; }
+    .hint, .motion { display: none; }
+    .flypad { top: 96px; bottom: auto; right: 16px; }
+    .title { left: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<div id="scene"></div>
+
+<header class="title">
+  <h1>MuseBot tour</h1>
+  <p>Three folk crafts from Japan, Russia and Bangladesh, on one guided route.</p>
+</header>
+
+<aside class="panel" aria-live="polite">
+  <p class="where" id="where">Entrance</p>
+  <h2 id="name">Welcome</h2>
+  <p class="native" id="native" hidden></p>
+  <p class="text" id="text">Hello, I am MuseBot. Follow me through three folk crafts from Japan, Russia and Bangladesh.</p>
+</aside>
+
+<nav class="dock" aria-label="Tour controls">
+  <button id="play" type="button" aria-pressed="false">Pause</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" data-stop="0">Start</button>
+  <button type="button" data-stop="1">1 Daruma</button>
+  <button type="button" data-stop="2">2 Matryoshka</button>
+  <button type="button" data-stop="3">3 Nakshi Kantha</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button id="view" type="button" title="Switch camera: orbit, follow MuseBot, free fly">View: Orbit</button>
+  <button id="speed" type="button">Speed 1x</button>
+  <button id="fx" type="button" aria-pressed="true">Motion feedback</button>
+  <button id="voice" type="button" hidden aria-pressed="false">Voice off</button>
+  <button id="lang" type="button" hidden aria-label="Narration language">English</button>
+</nav>
+
+<section class="motion" id="motion" aria-label="Live visitor motion">
+  <p class="motion-head">Live motion</p>
+  <div id="motion-list"></div>
+  <p class="motion-bot" id="motion-bot">MuseBot: welcoming the visitors</p>
+</section>
+
+<div class="crosshair" id="crosshair" aria-hidden="true" hidden></div>
+<div class="flypad" id="flypad" role="group" aria-label="Fly controls, hold to move" hidden>
+  <button type="button" data-key="KeyQ">Down</button>
+  <button type="button" data-key="KeyW" aria-label="Forward">&#9650;</button>
+  <button type="button" data-key="KeyE">Up</button>
+  <button type="button" data-key="KeyA" aria-label="Left">&#9664;</button>
+  <button type="button" data-key="KeyS" aria-label="Back">&#9660;</button>
+  <button type="button" data-key="KeyD" aria-label="Right">&#9654;</button>
+</div>
+
+<p class="hint" id="hint">Drag to orbit, right-drag to pan, scroll to zoom, click an exhibit for its story. R resets.</p>
+
+<noscript><p>This 3D tour needs JavaScript. It shows MuseBot guiding visitors past a Daruma doll (Japan), Matryoshka dolls (Russia) and a Nakshi Kantha quilt (Bangladesh).</p></noscript>
+<script src="musebot-model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

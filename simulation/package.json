@@ -1,0 +1,26 @@
+{
+  "name": "musebot-museum-tour",
+  "version": "1.1.0",
+  "description": "Interactive 3D museum room where the MuseBot guide robot leads two visitors past a Daruma doll, Matryoshka dolls and a Nakshi Kantha.",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --outfile=app.js",
+    "watch": "esbuild src/main.js --bundle --outfile=app.js --watch",
+    "embed-model": "node tools/embed.mjs"
+  },
+  "keywords": [
+    "three.js",
+    "robot",
+    "museum",
+    "simulation",
+    "WRO"
+  ],
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
