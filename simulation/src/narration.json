@@ -1,0 +1,18 @@
+{
+  "start": {
+    "en": { "name": "Welcome", "text": "Hello, I am MuseBot. Follow me through three folk crafts from Japan, Russia and Bangladesh." },
+    "bn": { "name": "স্বাগতম", "text": "হ্যালো, আমি মিউজবট। জাপান, রাশিয়া আর বাংলাদেশের তিনটি লোকশিল্প দেখতে আমার সঙ্গে আসুন।" }
+  },
+  "daruma": {
+    "en": { "name": "Daruma doll", "text": "A hollow, round doll modelled on Bodhidharma, the monk who founded Zen Buddhism. Its weighted base makes it roll back upright every time it is knocked over, which is why it stands for the saying “fall seven times, stand up eight”. Daruma are sold with blank eyes: you paint one eye when you set a goal and the second when you reach it. This one has one eye painted, so its goal is still in progress." },
+    "bn": { "name": "দারুমা পুতুল", "text": "এটি একটি ফাঁপা, গোলাকার পুতুল, যা জেন বৌদ্ধধর্মের প্রতিষ্ঠাতা ভিক্ষু বোধিধর্মের আদলে তৈরি। এর নিচের অংশ ভারী, তাই ধাক্কা দিয়ে ফেলে দিলেও এটি প্রতিবার আবার সোজা হয়ে দাঁড়ায়। এ কারণেই এটি সেই প্রবাদের প্রতীক: সাতবার পড়ো, আটবার ওঠো। দারুমা বিক্রি হয় চোখ ছাড়া। কোনো লক্ষ্য ঠিক করলে একটি চোখ আঁকা হয়, আর লক্ষ্য পূরণ হলে অন্যটি। এই পুতুলটির একটি চোখ আঁকা, তাই এর লক্ষ্য এখনো পূরণ হয়নি।" }
+  },
+  "matryoshka": {
+    "en": { "name": "Matryoshka dolls", "text": "A set of hollow wooden dolls that nest one inside the next. The first set was made around 1890 near Moscow: Vasily Zvyozdochkin carved it and Sergey Malyutin painted it. It won a bronze medal at the 1900 World’s Fair in Paris. Most are turned from soft linden wood and painted by hand. This set has five dolls." },
+    "bn": { "name": "মাত্রিওশকা পুতুল", "text": "এটি ফাঁপা কাঠের পুতুলের একটি সেট, যেখানে একটি পুতুল আরেকটির ভেতরে ঢুকে যায়। প্রথম সেটটি তৈরি হয়েছিল আঠারোশো নব্বই সালের দিকে, মস্কোর কাছে। ভাসিলি জভিওজদোচকিন এটি খোদাই করেন, আর সের্গেই মালিউতিন রং করেন। উনিশশো সালে প্যারিসের বিশ্বমেলায় এটি ব্রোঞ্জ পদক জেতে। বেশিরভাগ মাত্রিওশকা নরম লিন্ডেন কাঠ কুঁদে বানানো হয় এবং হাতে রং করা হয়। এই সেটে পাঁচটি পুতুল আছে।" }
+  },
+  "kantha": {
+    "en": { "name": "Nakshi Kantha", "text": "An embroidered quilt from Bengal, made by layering old saris and stitching them together with a simple running stitch. The patterns tell stories: a lotus at the centre, with trees of life, fish, suns and paisleys around it. The poet Jasimuddin made it famous in his 1929 poem Nakshi Kanthar Math, “The Field of the Embroidered Quilt”." },
+    "bn": { "name": "নকশি কাঁথা", "text": "এটি বাংলার একটি সূচিকর্মের কাঁথা। পুরোনো শাড়ি স্তরে স্তরে সাজিয়ে সাধারণ রানিং ফোঁড়ে সেলাই করে এটি বানানো হয়। এর নকশায় গল্প বলা থাকে। মাঝখানে পদ্মফুল, আর তার চারপাশে জীবনবৃক্ষ, মাছ, সূর্য আর কলকা। কবি জসীমউদ্দীন উনিশশো ঊনত্রিশ সালে তাঁর কাব্য নকশী কাঁথার মাঠ লিখে একে বিখ্যাত করে তোলেন।" }
+  }
+}
