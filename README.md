@@ -603,8 +603,8 @@ Prices were checked with shops in Bangladesh in September 2026, but some are the
 | Team NebuCoders | Main work |
 |---|---|
 | Sujail Bin Abdullah ([SujailXD](https://github.com/SujailXD)) | Firmware and AI, circuits and wiring, motors and power, chassis, testing |
-| Adal Zuhair Bhuiyan | System design, firmware and the AI pipeline |
-| Md. Hafiz Ullah | Exhibit facts, documentation and presentation |
+| Adal Zuhair Bhuiyan ([dev-adalz](https://github.com/dev-adalz)) | System design, firmware and the AI pipeline |
+| Md. Hafiz Ullah ([MDullah2008](https://github.com/MDullah2008)) | Exhibit facts, documentation and presentation |
 
 **Follow NebuCoders:** [Website](https://www.nebucoders.org) | [Instagram](https://instagram.com/nebucoders) | [Facebook](https://www.facebook.com/share/19H73M8NAy/)
 
